@@ -40,7 +40,7 @@ The 19andMe API enables programmatic access to the COVID-19 risk calculator in u
 }
 ```
 ## Example responses
-### An example of the output for a zip code with one associated county is:
+### An example of the output for a zipcode with one associated county is:
 ```json
 {
     "results": [
@@ -76,7 +76,7 @@ The 19andMe API enables programmatic access to the COVID-19 risk calculator in u
 }
 ```
 
-### An example of the output for a zip code with two associated counties is:
+### An example of the output for a zipcode with two associated counties is:
 ```json
 {
     "results": [
@@ -150,9 +150,16 @@ The 19andMe API enables programmatic access to the COVID-19 risk calculator in u
 |underreport_factor|num|County-level under reporting factor|
 |est_current_sick|num|Estimated total active cases, including those not officially reported <br><br> (formerly est_unreported_sick)|
 |exposure_risk|num|Estimated probability of catching COVID-19 through community transmission|
-|hosp_risk|num|Estimated risk of hospitalization conditioning COVID-19 infection|
-|icu_risk|num|Estimated risk of requiring an ICU conditioning COVID-19 infection|
+|hosp_risk|num|Estimated risk of hospitalization conditioning on COVID-19 infection|
+|icu_risk|num|Estimated risk of requiring an ICU conditioning on COVID-19 infection|
 |death_risk|num|Estimated mortality risk conditioning on COVID-19 infection|
+|vulnerability_risk|num|The sum of risk of hospitalization, risk of requiring ICU, and risk of dying|
+|sympt_covid_risk|num|Estimated probability that you have symptomatic COVID-19 given the self-reported symptoms|
+|risk_score|num|COVID-19 risk score, a semi-quantitative score of 1 to 100. <br><br> (formerly 'score')|
+|flu_risk_natl_avg|num|Probability of an average American catching flu during the flu season|
+|risk_reduction_handwash|num|Percent lower risk of being exposed to COVID-19 by following hand hygiene guidelines|
+|risk_reduction_ppe|num|Percent lower risk of being exposed to COVID-19 by wearing PPE|
+|disclaimer|str|Disclaimer|
 
 
 
