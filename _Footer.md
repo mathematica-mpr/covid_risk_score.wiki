@@ -1,1 +1,1 @@
-For more information, email the [Mathematica Communications team](Communications@mathematica-mpr.com) 
+For more information, email [Mathematica](Communications@mathematica-mpr.com) 
