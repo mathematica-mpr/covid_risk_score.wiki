@@ -9,7 +9,7 @@ The 19andMe API enables programmatic access to the COVID-19 risk calculator in u
 
 ## Authentication and rate limits
 Email [Mathematica](Communications@mathematica-mpr.com)to get an API key.
-Rate limit: 500 requests per 15-minute window
+<br><br>Rate limit: 500 requests per 15-minute window
  
 ## Query parameters
 
