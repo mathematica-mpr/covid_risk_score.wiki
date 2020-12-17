@@ -8,7 +8,7 @@ The 19andMe API enables programmatic access to the COVID-19 risk calculator in u
 `https://api.covid19.mathematica.org/score`
 
 ## Authentication and rate limits
-Email [Mathematica](Communications@mathematica-mpr.com)to get an API key.
+Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
 <br><br>Rate limit: 500 requests per 15-minute window
  
 ## Query parameters
