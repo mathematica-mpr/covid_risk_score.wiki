@@ -24,7 +24,7 @@ Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
 |live_w_others <kbd>REQUIRED</kbd> <br><br> (formerly 'is_roommate')|str|Do you live with other people?|"True", "False"||
 |indirect_contacts <kbd>REQUIRED</kbd> <br><br> (formerly 'nppl2')|int|Number of people your housemates come into close contact with in a week|0 - 100||
 |hand <kbd>REQUIRED</kbd>|str|Do you wash your hands per CDC guidance?|"True", "False"||
-|wear PPE <kbd>REQUIRED</kbd>|str|Do you wear personal protection equipment per CDC guidance?|"True", "False"||
+|ppe <kbd>REQUIRED</kbd>|str|Do you wear personal protection equipment per CDC guidance?|"True", "False"||
 
 ## Example requests
 ```python
@@ -33,9 +33,9 @@ Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
 "age": 29,
 "sex": "female",
 "symptoms": [],
-"nppl": 1,
-"is_roommate": 'True',
-"nppl2": 10,
+"direct_contacts": 1,
+"live_w_others": 'True',
+"indirect_contacts": 10,
 "hand": 'True',
 "ppe": 'True',
 "conditions": ['is_renal']
