@@ -77,7 +77,8 @@ Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
             "score": 93.28320484228536,
             "prob_flu": 0.004146874511131606,
             "risk_hand_delta": 0.5491409951751405,
-            "risk_ppe_delta": 0.6796597851321557
+            "risk_ppe_delta": 0.6796597851321557,
+            "vaccine_reduction": 0
         }
     ],
     "disclaimer": "Your use of this tool is subject to these Terms of Use: https://19andme-pub-0812304701987.s3.amazonaws.com/COVID-19+Risk+Calculator+Terms+of+Use+-+042220.pdf THE INFORMATION PROVIDED BY THIS TOOL IS NOT MEDICAL ADVICE AND CANNOT BE USED TO DIAGNOSE OR TREAT ANY MEDICAL CONDITION."
@@ -113,7 +114,8 @@ Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
             "score": 93.28002700924358,
             "prob_flu": 0.004146874511131606,
             "risk_hand_delta": 0.549706199529214,
-            "risk_ppe_delta": 0.679883719611925
+            "risk_ppe_delta": 0.679883719611925,
+            "vaccine_reduction": 0
         },
         {
             "fips": "25021",
@@ -140,7 +142,8 @@ Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
             "score": 93.28096028976958,
             "prob_flu": 0.004146874511131606,
             "risk_hand_delta": 0.5495402334682639,
-            "risk_ppe_delta": 0.6798179961832636
+            "risk_ppe_delta": 0.6798179961832636,
+            "vaccine_reduction": 0
         }
     ],
     "disclaimer": "Your use of this tool is subject to these Terms of Use: https://19andme-pub-0812304701987.s3.amazonaws.com/COVID-19+Risk+Calculator+Terms+of+Use+-+042220.pdf THE INFORMATION PROVIDED BY THIS TOOL IS NOT MEDICAL ADVICE AND CANNOT BE USED TO DIAGNOSE OR TREAT ANY MEDICAL CONDITION."
@@ -167,6 +170,7 @@ Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
 |flu_risk_natl_avg|num|Probability of an average American catching flu during the flu season|
 |risk_reduction_handwash|num|Percent lower risk of being exposed to COVID-19 by following hand hygiene guidelines|
 |risk_reduction_ppe|num|Percent lower risk of being exposed to COVID-19 by wearing PPE|
+|vaccine_reduction|Percent lower risk from vaccine|
 |disclaimer|str|Disclaimer|
 
 
