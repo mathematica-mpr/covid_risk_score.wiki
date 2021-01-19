@@ -170,7 +170,7 @@ Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
 |flu_risk_natl_avg|num|Probability of an average American catching flu during the flu season|
 |risk_reduction_handwash|num|Percent lower risk of being exposed to COVID-19 by following hand hygiene guidelines|
 |risk_reduction_ppe|num|Percent lower risk of being exposed to COVID-19 by wearing PPE|
-|vaccine_reduction|Percent lower risk from vaccine|
+|vaccine_reduction|num|Percent lower risk from vaccine|
 |disclaimer|str|Disclaimer|
 
 
