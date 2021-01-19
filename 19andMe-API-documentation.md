@@ -27,7 +27,7 @@ Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
 |ppe <kbd>REQUIRED</kbd>|str|Do you wear personal protection equipment per CDC guidance?|"True", "False"||
 |vaccine|str|Name of COVID-19 vaccine received, if any|"pfizer","moderna"|Can only be one of the potential values (not case sensitive)|
 |doses|int|Number of doses of the vaccine received|1-2 (for Pfizer and Moderna)||
-|days_since_last_dose|int|Number of days since most recent dose <br><br> (If dose received most than 14 days ago, enter 14)|0-14||
+|days_since_last_dose|int|Number of days since most recent dose of vaccine <br><br> (If most recent dose received more than 14 days ago, enter 14)|0-14||
 
 ## Example requests
 ```python
