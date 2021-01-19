@@ -26,6 +26,7 @@ Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
 |hand <kbd>REQUIRED</kbd>|str|Do you wash your hands per CDC guidance?|"True", "False"||
 |ppe <kbd>REQUIRED</kbd>|str|Do you wear personal protection equipment per CDC guidance?|"True", "False"||
 |vaccine|str|Name of COVID-19 vaccine received, if any|"pfizer","moderna"|Can only be one of the potential values (not case sensitive)|
+|doses|int|Number of doses of the vaccine received|Must be at least 1. Must be at most 2 for the Pfizer and Moderna vaccines.|
 
 ## Example requests
 ```python
@@ -40,6 +41,9 @@ Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
 "hand": 'True',
 "ppe": 'True',
 "conditions": ['renal_disease']
+"vaccine": "pfizer"
+"doses": 1
+"days_since_last_dose": 7
 }
 ```
 ## Example responses
