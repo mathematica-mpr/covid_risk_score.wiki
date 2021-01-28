@@ -41,9 +41,9 @@ Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
 "indirect_contacts": 10,
 "hand": 'True',
 "ppe": 'True',
-"conditions": ['renal_disease']
-"vaccine": "pfizer"
-"doses": 1
+"conditions": ['renal_disease'],
+"vaccine": "pfizer",
+"doses": 1,
 "days_since_last_dose": 7
 }
 ```
