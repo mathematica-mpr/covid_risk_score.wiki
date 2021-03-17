@@ -25,7 +25,7 @@ Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
 |indirect_contacts <kbd>REQUIRED</kbd> <br><br> (formerly 'nppl2')|int|Number of people your housemates come into close contact with in a week|0 - 100||
 |hand <kbd>REQUIRED</kbd>|str|Do you wash your hands per CDC guidance?|"True", "False"||
 |ppe <kbd>REQUIRED</kbd>|str|Do you wear personal protection equipment per CDC guidance?|"True", "False"||
-|vaccine|str|Name of COVID-19 vaccine received, if any|"pfizer","moderna", "johnsonandjohnson"/"jandj" (not case sensitive, spaces allowed)|Can only be one of the potential values (not case sensitive)|
+|vaccine|str|Name of COVID-19 vaccine received, if any|"pfizer","moderna", "johnsonandjohnson"/"jandj"|Can only be one of the potential values (not case sensitive, spaces allowed)|
 |doses|int|Number of doses of the vaccine received|1-2 (for Pfizer and Moderna) or 1 (for JandJ||
 |days_since_last_dose|int|Number of days since most recent dose of vaccine <br><br> (If most recent dose received more than 14 days ago, enter 14)|0-14||
 
