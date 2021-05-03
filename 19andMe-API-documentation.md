@@ -29,8 +29,8 @@ Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
 |doses <kbd>OPTIONAL</kbd>|int|Number of doses of the vaccine received|1-2 (for Pfizer and Moderna) or 1 (for JandJ||
 |days_since_last_dose <kbd>OPTIONAL</kbd>|int|Number of days since most recent dose of vaccine <br><br> (If most recent dose received more than 14 days ago, enter 14)|0-14|
 |activities_high<kbd>OPTIONAL</kbd>|int|In last pervious week number of high risk activities participated in. <br> Based on [BellAge COVID-19 Activity Risk Chart](https://bellage.org/wp-content/uploads/2020/09/BellAge-COVID19-Activity-Risk-Chart.pdf).|0-∞|must be a positive integer|
-|activities_medium<kbd>OPTIONAL</kbd>|int|In last pervious week number of high risk activities participated in. <br> Based on [BellAge COVID-19 Activity Risk Chart](https://bellage.org/wp-content/uploads/2020/09/BellAge-COVID19-Activity-Risk-Chart.pdf).|0-∞|must be a positive integer|
-|activities_low<kbd>OPTIONAL</kbd>|int|In last pervious week number of high risk activities participated in. <br> Based on [BellAge COVID-19 Activity Risk Chart](https://bellage.org/wp-content/uploads/2020/09/BellAge-COVID19-Activity-Risk-Chart.pdf).|0-∞|must be a positive integer|
+|activities_medium<kbd>OPTIONAL</kbd>|int|In last pervious week number of medium risk activities participated in. <br> Based on [BellAge COVID-19 Activity Risk Chart](https://bellage.org/wp-content/uploads/2020/09/BellAge-COVID19-Activity-Risk-Chart.pdf).|0-∞|must be a positive integer|
+|activities_low<kbd>OPTIONAL</kbd>|int|In last pervious week number of low risk activities participated in. <br> Based on [BellAge COVID-19 Activity Risk Chart](https://bellage.org/wp-content/uploads/2020/09/BellAge-COVID19-Activity-Risk-Chart.pdf).|0-∞|must be a positive integer|
 
 ## Example requests
 ```python
