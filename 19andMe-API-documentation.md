@@ -31,6 +31,7 @@ Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
 |activities_high<kbd>OPTIONAL</kbd>|int|Count of the high-risk activities the user participated in the previous week. <br> The [19andMe App](https://19andme.covid19.mathematica.org) lists the following high-risk activities: <ul><li>Indoor restaurant or bar <li>Nightclub/music concert/movie theater/gym <li>Sports stadium <li>Religious services (including weddings and funerals) <li>Team sports (e.g. basketball, football) <li>Visiting nursing home or hospital|0-∞|must be a positive integer|
 |activities_medium<kbd>OPTIONAL</kbd>|int|Count of the medium-risk activities the user participated in the previous week. <br> The [19andMe App](https://19andme.covid19.mathematica.org) lists the following medium-risk activities: <ul><li>In person work or school <li>Indoor busy or crowed activities (e.g. casino, shopping mall, salon) <li>Public transportation/airplane <li>Overnight stay at a hotel <li>Outdoor dining <li>Seeing doctor or dentist|0-∞|must be a positive integer|
 |activities_low<kbd>OPTIONAL</kbd>|int|Count of the low-risk activities the user participated in the previous week. <br> The [19andMe App](https://19andme.covid19.mathematica.org) lists the following low-risk activities: <ul><li>Indoor socially distanced activities (e.g. grocery store, library, museum) <li>Outdoor socially distanced activities|0-∞|must be a positive integer|
+|exercise_level<kbd>OPTIONAL</kbd>|str|On average how many minutes per week do you engage in moderate to strenuous exercises (like brisk walking)?|"lte_10mpw", "btw_11_149mpw", "gte_150mpw"| Exercise level must be one of the caculator's recognized exercise level:['lte_10mpw', 'btw_11_149mpw', 'gte_150mpw'].|
 
 ## Example requests
 ```python
@@ -50,7 +51,8 @@ Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
     "days_since_last_dose": 7,
     "activities_high": 0,
     "activities_medium": 2,
-    "activities_low": 5
+    "activities_low": 5, 
+    "exercise_level": 'btw_11_149mpw' 
 }
 ```
 ## Example responses
