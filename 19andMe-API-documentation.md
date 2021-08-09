@@ -5,7 +5,8 @@ Hello, we want to help you get started with using 19andMe API!
 The 19andMe API enables programmatic access to the COVID-19 risk calculator in unique and advanced ways. Use it to estimate COVID-19 risks, get county-level underreporting factor, identify segments of the population with high vulnerability, and so much more.
 
 ## Endpoint URL
-`https://api.covid19.mathematica.org/score`
+`https://eu-api.covid19.mathematica.org/score`
+`https://us-api.covid19.mathematica.org/score`
 
 ## Authentication and rate limits
 Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
