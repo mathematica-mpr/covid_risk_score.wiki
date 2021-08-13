@@ -16,7 +16,9 @@ Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
 
 |Name   | Type  | Description | Potential values  | Validations|
 |-------|-------|-------------|-----------------|------------|
-|zip <kbd>REQUIRED</kbd> |str   |Zip code, 5 digits| 00001 - 99999| str that is five digits long, if not five digits long, zfill(5)  |   
+|zip <kbd>REQUIRED</kbd> |str   |Zip code, <ul><li> for US: 5 digits zip codes, <li> for BE: 4 digits postal codes| <ul><li> for US: 00001 - 99999 <li> for BE: 0001-9999| <ul><li> for US: str that is five digits long, if not five digits long, zfill(5) <li> for BE: str that is four digits long |
+|fips <kbd>OPTIONAL</kbd> |str   |FIPS county code maybe used instead of the param zip, <ul><li> for US: 5 digit state county FIPS code, <li> for BE: 5 digit municipality code| 00001 - 99999 | <ul><li> Only one of 'zip' or 'fips' should be provided, not both.<li> str that is five digits long, if not five digits long, zfill(5) | 
+|country <kbd>OPTIONAL</kbd> |str   |2 letter county code for requested location, if parameter is not provided, the default value is "us"| "us", "be"|  | 
 |age <kbd>REQUIRED</kbd> |int   |Age   |0 - 122   |<ul><li>is a numeric and not missing if not, return message “Age must be an integer.”</li><li>age > = 0 if not, return error message “Age can't be negative.”</li><li>age < 123 if not, return “According to the Guinness World Records, age must be smaller than 123.”</li></ul>|
 |sex <kbd>REQUIRED</kbd>  |str   |Sex assigned at birth   |"male", "female", "sex_other"   |can only be one of the three potential values   |
 |symptoms <kbd>OPTIONAL</kbd>|list of strings|List of symptoms|['loss_smell_taste', 'severe_cough', 'severe_fatigue', 'loss_appetite', 'other'] <br><br>(formerly: [“is_loss_smell_taste”, “is_cough”, “is_fatigue”, “is_skip_meal”, “is_other”])| can only be one of the five potential values   |
@@ -27,17 +29,18 @@ Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
 |hand <kbd>REQUIRED</kbd>|str|Do you wash your hands per CDC guidance?|"True", "False"||
 |ppe <kbd>REQUIRED</kbd>|str|Do you wear personal protection equipment per CDC guidance?|"True", "False"||
 |vaccine <kbd>OPTIONAL</kbd>|str|Name of COVID-19 vaccine received, if any|"pfizer","moderna", "johnsonandjohnson"/"jandj", "astrazeneca"|Can only be one of the potential values (not case sensitive, spaces allowed)|
-|doses <kbd>OPTIONAL</kbd>|int|Number of doses of the vaccine received|1-2 (for Pfizer, Moderna and AstraZeneca) or 1 (for JandJ||
+|doses <kbd>OPTIONAL</kbd>|int|Number of doses of the vaccine received|1-2 (for Pfizer, Moderna and AstraZeneca) or 1 (for JandJ)||
 |days_since_last_dose <kbd>OPTIONAL</kbd>|int|Number of days since most recent dose of vaccine <br><br> (If most recent dose received more than 21 days ago, enter 21)|0-21|
 |activities_high<kbd>OPTIONAL</kbd>|int|Count of the high-risk activities the user participated in the previous week. <br> The [19andMe App](https://19andme.covid19.mathematica.org) lists the following high-risk activities: <ul><li>Indoor restaurant or bar <li>Nightclub/music concert/movie theater/gym <li>Sports stadium <li>Religious services (including weddings and funerals) <li>Team sports (e.g. basketball, football) <li>Visiting nursing home or hospital|0-∞|must be a positive integer|
 |activities_medium<kbd>OPTIONAL</kbd>|int|Count of the medium-risk activities the user participated in the previous week. <br> The [19andMe App](https://19andme.covid19.mathematica.org) lists the following medium-risk activities: <ul><li>In person work or school <li>Indoor busy or crowed activities (e.g. casino, shopping mall, salon) <li>Public transportation/airplane <li>Overnight stay at a hotel <li>Outdoor dining <li>Seeing doctor or dentist|0-∞|must be a positive integer|
 |activities_low<kbd>OPTIONAL</kbd>|int|Count of the low-risk activities the user participated in the previous week. <br> The [19andMe App](https://19andme.covid19.mathematica.org) lists the following low-risk activities: <ul><li>Indoor socially distanced activities (e.g. grocery store, library, museum) <li>Outdoor socially distanced activities|0-∞|must be a positive integer|
-|exercise_level<kbd>OPTIONAL</kbd>|str|On average how many minutes per week do you engage in moderate to strenuous exercises (like brisk walking)? Abbreviations: <li>"lte_10mpw" = less than or equal to 10 minutes per week <li>"btw_11_149mpw" = between 11 and 149 minutes per week <li> "gte_150mpw" = greater that or equal to 150 minutes per week |"lte_10mpw", "btw_11_149mpw", "gte_150mpw"| Exercise level must be one of the caculator's recognized exercise level:['lte_10mpw', 'btw_11_149mpw', 'gte_150mpw'].|
+|exercise_level<kbd>OPTIONAL</kbd>|str|On average how many minutes per week do you engage in moderate to strenuous exercises (like brisk walking)? Abbreviations: <ul><li>"lte_10mpw" = less than or equal to 10 minutes per week <li>"btw_11_149mpw" = between 11 and 149 minutes per week <li> "gte_150mpw" = greater that or equal to 150 minutes per week |"lte_10mpw", "btw_11_149mpw", "gte_150mpw"| Exercise level must be one of the caculator's recognized exercise level:['lte_10mpw', 'btw_11_149mpw', 'gte_150mpw'].|
 
 ## Example requests
 ```python
 {
-    "zip": "02445",
+    "zip": "02120",
+    "country": "us",
     "age": 29,
     "sex": "female",
     "symptoms": [],
@@ -62,33 +65,39 @@ Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
 {
     "results": [
         {
-            "fips": "29095",
-            "population": 703011.0,
-            "latest_day": "05/01/2021",
-            "underreport_factor": 2.1973447176878995,
-            "county": "Jackson County, MO",
-            "cumulative_cases": 104256,
-            "cases_past14d": 2157,
-            "est_current_sick": 4739.672556052799,
-            "exposure_risk": 0.0007713741957506614,
+            "fips": "25025",
+            "population": 803907.0,
+            "country": "us",
+            "latest_day": "08/10/2021",
+            "underreport_factor": 1.5563556886891963,
+            "county": "Suffolk County, MA",
+            "cumulative_cases": 95841,
+            "cases_past14d": 1687,
+            "est_current_sick": 2625.572046818674,
+            "exposure_risk": 0.00037324299275829433,
             "sympt_covid_risk": 0,
-            "hosp_risk": 0.01584633430918618,
-            "icu_risk": 0.00500576276696368,
-            "death_risk": 0.0003823594755511391,
-            "vulnerability_risk": 0.021234456551701,
-            "risk_score": 39.961859401187056,
+            "hosp_risk": 0.016756911002425837,
+            "icu_risk": 0.0018846820789834814,
+            "death_risk": 0.0003341021788917645,
+            "vulnerability_risk": 0.018975695260301084,
+            "risk_score": 33.89324445050737,
             "flu_risk_natl_avg": 0.004146874511131606,
-            "risk_reduction_handwash": 0.5495757441923371,
-            "risk_reduction_ppe": 0.6794754655468895,
-            "vaccine_reduction": 0,
-            "name": "Jackson County, MO",
-            "n_case_today": 104256,
-            "moving_casecount": 2157,
-            "est_unreported_sick": 4739.672556052799,
-            "score": 39.961859401187056,
+            "risk_reduction_handwash": 0.5497947163539829,
+            "risk_reduction_ppe": 0.6797461947649244,
+            "vaccine_reduction": {
+                "infection_efficacy": 0,
+                "hosp_efficacy": 0,
+                "icu_efficacy": 0,
+                "death_efficacy": 0
+            },
+            "name": "Suffolk County, MA",
+            "n_case_today": 95841,
+            "moving_casecount": 1687,
+            "est_unreported_sick": 2625.572046818674,
+            "score": 33.89324445050737,
             "prob_flu": 0.004146874511131606,
-            "risk_hand_delta": 0.5495757441923371,
-            "risk_ppe_delta": 0.6794754655468895
+            "risk_hand_delta": 0.5497947163539829,
+            "risk_ppe_delta": 0.6797461947649244
         }
     ],
     "disclaimer": "Your use of this tool is subject to these Terms of Use: https://19andme-pub-0812304701987.s3.amazonaws.com/COVID-19+Risk+Calculator+Terms+of+Use+-+042220.pdf THE INFORMATION PROVIDED BY THIS TOOL IS NOT MEDICAL ADVICE AND CANNOT BE USED TO DIAGNOSE OR TREAT ANY MEDICAL CONDITION."
@@ -100,62 +109,74 @@ Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
 {
     "results": [
         {
-            "fips": "25021",
-            "population": 706775.0,
-            "latest_day": "05/01/2021",
-            "underreport_factor": 2.873564325929772,
-            "county": "Norfolk County, MA",
-            "cumulative_cases": 53783,
-            "cases_past14d": 1347,
-            "est_current_sick": 3870.691147027403,
-            "exposure_risk": 0.0006263286091914428,
-            "sympt_covid_risk": 0,
-            "hosp_risk": 0.01584633430918618,
-            "icu_risk": 0.00500576276696368,
-            "death_risk": 0.0003823594755511391,
-            "vulnerability_risk": 0.021234456551701,
-            "risk_score": 38.454145118980264,
-            "flu_risk_natl_avg": 0.004146874511131606,
-            "risk_reduction_handwash": 0.5496555192649446,
-            "risk_reduction_ppe": 0.6795740965457497,
-            "vaccine_reduction": 0,
-            "name": "Norfolk County, MA",
-            "n_case_today": 53783,
-            "moving_casecount": 1347,
-            "est_unreported_sick": 3870.691147027403,
-            "score": 38.454145118980264,
-            "prob_flu": 0.004146874511131606,
-            "risk_hand_delta": 0.5496555192649446,
-            "risk_ppe_delta": 0.6795740965457497
-        },
-        {
             "fips": "25025",
             "population": 803907.0,
-            "latest_day": "05/01/2021",
-            "underreport_factor": 1.8369149937832077,
+            "country": "us",
+            "latest_day": "08/10/2021",
+            "underreport_factor": 1.5563556886891963,
             "county": "Suffolk County, MA",
-            "cumulative_cases": 90988,
-            "cases_past14d": 1938,
-            "est_current_sick": 3559.9412579518566,
-            "exposure_risk": 0.0005062668953007204,
+            "cumulative_cases": 95841,
+            "cases_past14d": 1687,
+            "est_current_sick": 2625.572046818674,
+            "exposure_risk": 0.00037324299275829433,
             "sympt_covid_risk": 0,
-            "hosp_risk": 0.01584633430918618,
-            "icu_risk": 0.00500576276696368,
-            "death_risk": 0.0003823594755511391,
-            "vulnerability_risk": 0.021234456551701,
-            "risk_score": 36.91376645551813,
+            "hosp_risk": 0.016756911002425837,
+            "icu_risk": 0.0018846820789834814,
+            "death_risk": 0.0003341021788917645,
+            "vulnerability_risk": 0.018975695260301084,
+            "risk_score": 33.89324445050737,
             "flu_risk_natl_avg": 0.004146874511131606,
-            "risk_reduction_handwash": 0.5497215532075845,
-            "risk_reduction_ppe": 0.6796557385111955,
-            "vaccine_reduction": 0,
+            "risk_reduction_handwash": 0.5497947163539829,
+            "risk_reduction_ppe": 0.6797461947649244,
+            "vaccine_reduction": {
+                "infection_efficacy": 0,
+                "hosp_efficacy": 0,
+                "icu_efficacy": 0,
+                "death_efficacy": 0
+            },
             "name": "Suffolk County, MA",
-            "n_case_today": 90988,
-            "moving_casecount": 1938,
-            "est_unreported_sick": 3559.9412579518566,
-            "score": 36.91376645551813,
+            "n_case_today": 95841,
+            "moving_casecount": 1687,
+            "est_unreported_sick": 2625.572046818674,
+            "score": 33.89324445050737,
             "prob_flu": 0.004146874511131606,
-            "risk_hand_delta": 0.5497215532075845,
-            "risk_ppe_delta": 0.6796557385111955
+            "risk_hand_delta": 0.5497947163539829,
+            "risk_ppe_delta": 0.6797461947649244
+        },
+        {
+            "fips": "25021",
+            "population": 706775.0,
+            "country": "us",
+            "latest_day": "08/10/2021",
+            "underreport_factor": 2.357745936568761,
+            "county": "Norfolk County, MA",
+            "cumulative_cases": 56499,
+            "cases_past14d": 970,
+            "est_current_sick": 2287.013558471698,
+            "exposure_risk": 0.000369791315131678,
+            "sympt_covid_risk": 0,
+            "hosp_risk": 0.016756911002425837,
+            "icu_risk": 0.0018846820789834814,
+            "death_risk": 0.0003341021788917645,
+            "vulnerability_risk": 0.018975695260301084,
+            "risk_score": 33.82599518562682,
+            "flu_risk_natl_avg": 0.004146874511131606,
+            "risk_reduction_handwash": 0.5497966147766775,
+            "risk_reduction_ppe": 0.6797485419057105,
+            "vaccine_reduction": {
+                "infection_efficacy": 0,
+                "hosp_efficacy": 0,
+                "icu_efficacy": 0,
+                "death_efficacy": 0
+            },
+            "name": "Norfolk County, MA",
+            "n_case_today": 56499,
+            "moving_casecount": 970,
+            "est_unreported_sick": 2287.013558471698,
+            "score": 33.82599518562682,
+            "prob_flu": 0.004146874511131606,
+            "risk_hand_delta": 0.5497966147766775,
+            "risk_ppe_delta": 0.6797485419057105
         }
     ],
     "disclaimer": "Your use of this tool is subject to these Terms of Use: https://19andme-pub-0812304701987.s3.amazonaws.com/COVID-19+Risk+Calculator+Terms+of+Use+-+042220.pdf THE INFORMATION PROVIDED BY THIS TOOL IS NOT MEDICAL ADVICE AND CANNOT BE USED TO DIAGNOSE OR TREAT ANY MEDICAL CONDITION."
@@ -166,8 +187,9 @@ Email [Mathematica](Communications@mathematica-mpr.com) to get an API key.
 |Name|Type|Description|
 |---|---|---|
 |fips|str|FIPS code that matches the zip code|
+|population|int|Population of the county|
 |county|str|County name|
-|latest_day|date|The most recent date in the USAFacts data|
+|latest_day|date|The most recent date for date for the selected county|
 |case_past14d|int|Number of new cases in the past 14 days<br><br> (formerly 'moving_casecount')|
 |cumulative_cases|int|Total confirmed cases <br><br> (formerly 'n_case_today')|
 |underreport_factor|num|County-level under reporting factor|
