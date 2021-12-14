@@ -5,8 +5,9 @@ Hello, we want to help you get started with using 19andMe API!
 The 19andMe API enables programmatic access to the COVID-19 risk calculator in unique and advanced ways. Use it to estimate COVID-19 risks, get county-level underreporting factor, identify segments of the population with high vulnerability, and so much more.
 
 ## Endpoint URL
-`https://eu-api.covid19.mathematica.org/score`
-`https://us-api.covid19.mathematica.org/score`
+For EU: `https://eu-api.covid19.mathematica.org/score`
+
+For USA: `https://us-api.covid19.mathematica.org/score`
 
 ## Authentication and rate limits
 Email [Mathematica](Info@mathematica-mpr.com) to get an API key.
@@ -29,12 +30,12 @@ Email [Mathematica](Info@mathematica-mpr.com) to get an API key.
 |hand <kbd>REQUIRED</kbd>|str|Do you wash your hands per CDC guidance?|"True", "False"||
 |ppe <kbd>REQUIRED</kbd>|str|Do you wear personal protection equipment per CDC guidance?|"True", "False"||
 |vaccine <kbd>OPTIONAL</kbd>|str|Name of COVID-19 vaccine received, if any|"pfizer","moderna", "johnsonandjohnson"/"jandj", "astrazeneca"|Can only be one of the potential values (not case sensitive, spaces allowed)|
-|doses <kbd>OPTIONAL</kbd>|int|Number of doses of the vaccine received|1-2 (for Pfizer, Moderna and AstraZeneca) or 1 (for JandJ)||
-|days_since_last_dose <kbd>OPTIONAL</kbd>|int|Number of days since most recent dose of vaccine <br><br> (If most recent dose received more than 21 days ago, enter 21)|0-21|
+|months_last_vaccination<kbd>OPTIONAL</kbd>|int|Number of months since most recent COVID-19 vaccine <br>Abbreviations: <ul><li>"lt_1mo" = Within one month <li>"btw_1_6mo" = 1-6 months ago <li> "gt_6mo" = More than 6 months ago|"lt_1mo", "btw_1_6mo", "gt_6mo"| must be one of the calculator's recognized values: "lt_1mo", "btw_1_6mo", "gt_6mo"|
+|days_since_last_dose <kbd>DEPRECATED</kbd> |int|*Deprecated as of release 1.16.0. Please use months_last_vaccination instead.*<br>Number of days since most recent dose of vaccine|0-∞|must be a positive integer|
 |activities_high<kbd>OPTIONAL</kbd>|int|Count of the high-risk activities the user participated in the previous week. <br> The [19andMe App](https://19andme.covid19.mathematica.org) lists the following high-risk activities: <ul><li>Indoor restaurant or bar <li>Nightclub/music concert/movie theater/gym <li>Sports stadium <li>Religious services (including weddings and funerals) <li>Team sports (e.g. basketball, football) <li>Visiting nursing home or hospital|0-∞|must be a positive integer|
 |activities_medium<kbd>OPTIONAL</kbd>|int|Count of the medium-risk activities the user participated in the previous week. <br> The [19andMe App](https://19andme.covid19.mathematica.org) lists the following medium-risk activities: <ul><li>In person work or school <li>Indoor busy or crowed activities (e.g. casino, shopping mall, salon) <li>Public transportation/airplane <li>Overnight stay at a hotel <li>Outdoor dining <li>Seeing doctor or dentist|0-∞|must be a positive integer|
 |activities_low<kbd>OPTIONAL</kbd>|int|Count of the low-risk activities the user participated in the previous week. <br> The [19andMe App](https://19andme.covid19.mathematica.org) lists the following low-risk activities: <ul><li>Indoor socially distanced activities (e.g. grocery store, library, museum) <li>Outdoor socially distanced activities|0-∞|must be a positive integer|
-|exercise_level<kbd>OPTIONAL</kbd>|str|On average how many minutes per week do you engage in moderate to strenuous exercises (like brisk walking)? Abbreviations: <ul><li>"lte_10mpw" = less than or equal to 10 minutes per week <li>"btw_11_149mpw" = between 11 and 149 minutes per week <li> "gte_150mpw" = greater that or equal to 150 minutes per week |"lte_10mpw", "btw_11_149mpw", "gte_150mpw"| Exercise level must be one of the caculator's recognized exercise level:['lte_10mpw', 'btw_11_149mpw', 'gte_150mpw'].|
+|exercise_level<kbd>OPTIONAL</kbd>|str|On average how many minutes per week do you engage in moderate to strenuous exercises (like brisk walking)? Abbreviations: <ul><li>"lte_10mpw" = less than or equal to 10 minutes per week <li>"btw_11_149mpw" = between 11 and 149 minutes per week <li> "gte_150mpw" = greater that or equal to 150 minutes per week |"lte_10mpw", "btw_11_149mpw", "gte_150mpw"| Exercise level must be one of the calculator's recognized exercise level:['lte_10mpw', 'btw_11_149mpw', 'gte_150mpw'].|
 
 ## Example requests
 ```python
@@ -51,8 +52,7 @@ Email [Mathematica](Info@mathematica-mpr.com) to get an API key.
     "ppe": 'True',
     "conditions": ['renal_disease'],
     "vaccine": "pfizer",
-    "doses": 1,
-    "days_since_last_dose": 7,
+    "months_last_vaccination": "btw_1_6mo",
     "activities_high": 0,
     "activities_medium": 2,
     "activities_low": 5, 
