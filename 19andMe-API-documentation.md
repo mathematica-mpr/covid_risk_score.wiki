@@ -210,4 +210,4 @@ Email [Mathematica](Info@mathematica-mpr.com) to get an API key.
 |disclaimer|str|Disclaimer|
 
 ## Change Log
-The 19andMe API Change Log is available within the [19andMe App](https://19andme.covid19.mathematica.org) on the "Change Log" tab. 
+The 19andMe API Change Log is available online within the [19andMe App](https://19andme.covid19.mathematica.org) on the "Change Log" tab. 
