@@ -209,5 +209,5 @@ Email [Mathematica](Info@mathematica-mpr.com) to get an API key.
 |vaccine_reduction|num|Percent lower risk from vaccine|
 |disclaimer|str|Disclaimer|
 
-
-
+## Change Log
+The 19andMe API Change Log is available within the [19andMe App](https://19andme.covid19.mathematica.org) on the "Change Log" tab. 
